@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Calculator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    * { box-sizing: border-box; }
+    body {
+        font-family: 'Inter', 'Segoe UI', sans-serif;
+        background: #f4f5f7;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .card {
+        background: #ffffff;
+        border: 1px solid #e2e4e9;
+        border-radius: 10px;
+        padding: 32px;
+        width: 340px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 24px;
+    }
+    .icon-box {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: #eaf1fd;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        color: #2563eb;
+        flex-shrink: 0;
+    }
+    .title {
+        font-weight: 600;
+        font-size: 15px;
+        color: #111827;
+        margin: 0;
+    }
+    .subtitle {
+        font-size: 12px;
+        color: #9aa0ab;
+        margin: 2px 0 0;
+    }
+    label {
+        font-size: 12px;
+        color: #6b7280;
+        font-weight: 500;
+        display: block;
+        margin-bottom: 5px;
+    }
+    input[type="text"], select {
+        width: 100%;
+        padding: 9px 11px;
+        margin-bottom: 16px;
+        border: 1px solid #dcdfe4;
+        border-radius: 7px;
+        font-size: 14px;
+        color: #111827;
+        background: #fafafa;
+        transition: border-color 0.15s;
+    }
+    input[type="text"]:focus, select:focus {
+        outline: none;
+        border-color: #2563eb;
+        background: #fff;
+    }
+    button {
+        width: 100%;
+        padding: 11px;
+        margin-top: 6px;
+        background: #111827;
+        color: #fff;
+        border: none;
+        border-radius: 7px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background 0.15s;
+    }
+    button:hover {
+        background: #1f2937;
+    }
+    .result-row {
+        margin-top: 20px;
+        border-top: 1px solid #eceef1;
+        padding-top: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+    }
+    .result-label {
+        font-size: 12px;
+        color: #6b7280;
+    }
+    .result-value {
+        font-size: 22px;
+        font-weight: 600;
+        color: #111827;
+    }
+</style>
+</head>
+<body>
+    <div class="card">
+        <div class="header">
+            <div class="icon-box">&#8734;</div>
+            <div>
+                <p class="title">Calculator</p>
+                <p class="subtitle">Basic arithmetic operations</p>
+            </div>
+        </div>
+        <form method="POST">
+            <label>First number</label>
+            <input type="text" name="num1" placeholder="0" required>
+
+            <label>Second number</label>
+            <input type="text" name="num2" placeholder="0" required>
+
+            <label>Operation</label>
+            <select name="operation">
+                <option value="+">Add (+)</option>
+                <option value="-">Subtract (&minus;)</option>
+                <option value="*">Multiply (&times;)</option>
+                <option value="/">Divide (&divide;)</option>
+            </select>
+
+            <button type="submit">Calculate</button>
+        </form>
+
+        {% if result != "" %}
+        <div class="result-row">
+            <span class="result-label">Result</span>
+            <span class="result-value">{{ result }}</span>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
